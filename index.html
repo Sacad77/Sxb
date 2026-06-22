@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saparin ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ffe6ee,#fff);
+text-align:center;
+overflow-x:hidden;
+}
+.container{
+max-width:700px;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+.hidden{display:none;}
+button{
+padding:12px 22px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+font-size:16px;
+}
+.yes{background:#ff4d88;color:white;}
+.no{background:#777;color:white;}
+.foods{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;}
+.food{
+width:150px;cursor:pointer;
+transition:.3s;
+}
+.food:hover{transform:scale(1.05);}
+.food img{
+width:100%;
+height:120px;
+object-fit:cover;
+border-radius:12px;
+}
+.heart{
+position:fixed;
+color:#ff4d88;
+font-size:24px;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh);opacity:1;}
+to{transform:translateY(-120px);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="step1">
+<h1>❤️ Saparin ❤️</h1>
+<h2>Ma jeclaan lahayd inaan wada hadalno?</h2>
+<button class="yes" onclick="showDate()">Haa 😊</button>
+<button class="no" onclick="showNo()">Maya 😅</button>
+</div>
+
+<div id="step2" class="hidden">
+<h2>📅 Dooro Taariikhda</h2>
+<input type="date" id="date">
+<br><br>
+<button class="yes" onclick="showFood()">Sii Soco</button>
+</div>
+
+<div id="step3" class="hidden">
+<h2>🍽️ Dooro Cuntada Aad Jeceshahay</h2>
+
+<div class="foods">
+<div class="food" onclick="finish('Pizza')">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500">
+<p>Pizza</p>
+</div>
+
+<div class="food" onclick="finish('Shawarma')">
+<img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500">
+<p>Shawarma</p>
+</div>
+
+<div class="food" onclick="finish('Baasto')">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500">
+<p>Baasto</p>
+</div>
+
+<div class="food" onclick="finish('Bariis iyo Hilib')">
+<img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500">
+<p>Bariis & Hilib</p>
+</div>
+</div>
+</div>
+
+<div id="step4" class="hidden">
+<h1>💖 Farriin Gaar Ah 💖</h1>
+<p id="result"></p>
+</div>
+
+</div>
+
+<script>
+function showDate(){
+step1.classList.add('hidden');
+step2.classList.remove('hidden');
+}
+function showFood(){
+step2.classList.add('hidden');
+step3.classList.remove('hidden');
+}
+function showNo(){
+document.getElementById("step1").innerHTML=`
+<h1>😂😂😂</h1>
+<h2>System Error 404</h2>
+<p>Jawaabta "Maya" lama taageero. Fadlan mar kale ka fikir 😅❤️</p>
+<button class="yes" onclick="location.reload()">Dib u Bilow</button>`;
+}
+function finish(food){
+let date=document.getElementById("date").value;
+step3.classList.add('hidden');
+step4.classList.remove('hidden');
+document.getElementById("result").innerHTML=
+`Saparin Aduun Dhaney ❤️<br><br>
+Aad baan ugu faraxsanahay inaad dooratay inaan wada hadalno. 😊<br><br>
+📅 Taariikhda: <b>${date}</b><br><br>
+🍽️ Cuntada: <b>${food}</b><br><br>
+Waxaan rajaynayaa inaan isla qaadanno waqti qurux badan. ❤️😂`;
+}
+for(let i=0;i<20;i++){
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML='❤️';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDelay=(Math.random()*5)+'s';
+document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
